@@ -1,0 +1,9 @@
+[package]
+name = "hex-db-blueprint"
+version = "0.1.0"
+edition = "2024"
+description = "The blueprint compiler: hex-db record text to a flat, resolved program"
+
+[dependencies]
+ahash = "0.8.12"
+hashbrown = "0.17.2"

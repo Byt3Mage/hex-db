@@ -1,0 +1,77 @@
+
+[package]
+name = "hex-db"
+version = "0.1.0"
+edition = "2024"
+description = "In-memory relational database for Rust with ECS storage"
+
+[lib]
+doctest = true
+# Benchmarks live in `benches/`; libtest would reject criterion's options.
+bench = false
+
+[lints.rust]
+unused_must_use = "deny"
+
+[dependencies]
+inventory = "0.3.27"
+thiserror = "2.0.20"
+ahash = "0.8.12"
+hex-db-blueprint = {path = "hex-db-blueprint"}
+hex-db-macros = {path = "hex-db-macros"}
+hashbrown = "0.17.2"
+bitflags = "2.13.2"
+rayon = { version = "1.10", optional = true }
+
+[features]
+# Parallel query runs on rayon's thread pool.
+parallel = ["dep:rayon"]
+# Trackers: sets of ids defined by a query, and how they change.
+trackers = []
+
+[dev-dependencies]
+glam = "0.30"
+criterion = "0.8"
+
+[[test]]
+name = "par"
+required-features = ["parallel"]
+
+[[test]]
+name = "trackers"
+required-features = ["trackers"]
+
+[[bench]]
+name = "iter"
+harness = false
+
+[[bench]]
+name = "scaling"
+harness = false
+required-features = ["parallel"]
+
+[[bench]]
+name = "structure"
+harness = false
+
+[[bench]]
+name = "relations"
+harness = false
+
+[[bench]]
+name = "commands"
+harness = false
+
+[[bench]]
+name = "tables"
+harness = false
+
+[[bench]]
+name = "trackers"
+harness = false
+required-features = ["trackers"]
+
+# Benchmarks build as a shipping game would.
+[profile.bench]
+codegen-units = 1
+lto = "thin"

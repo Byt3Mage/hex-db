@@ -1,0 +1,7 @@
+**/target/
+/.vscode/
+/.zed/
+/.idea/
+/hex-db-macros/target/
+rustfmt.toml
+/bench-*.txt
